@@ -1,0 +1,27 @@
+---
+project: foundry
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundry | Simone Del Grosso</title>
+    {% include language_alternates.html %}
+    <script>
+      const language = (navigator.language || '').slice(0, 2).toLowerCase();
+      const destination = language === 'it'
+        ? {{ '/it/projects/foundry/' | relative_url | jsonify }}
+        : {{ '/en/projects/foundry/' | relative_url | jsonify }};
+      window.location.replace(destination + window.location.hash);
+    </script>
+  </head>
+  <body>
+    <h1>Foundry</h1>
+    <ul>
+      <li><a href="{{ '/en/projects/foundry/' | relative_url }}" lang="en" hreflang="en">English</a></li>
+      <li><a href="{{ '/it/projects/foundry/' | relative_url }}" lang="it" hreflang="it">Italiano</a></li>
+    </ul>
+  </body>
+</html>

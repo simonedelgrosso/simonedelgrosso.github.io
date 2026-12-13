@@ -662,9 +662,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Navigation links - FIXED smooth scrolling
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
-                e.preventDefault();
                 const targetId = link.getAttribute('href');
                 if (targetId && targetId.startsWith('#')) {
+                    e.preventDefault();
                     // Close first: the drawer's scroll lock hides the scrollbar, so
                     // the content is ~15px wider while it is open. Measuring the
                     // target under the locked layout and reflowing straight after

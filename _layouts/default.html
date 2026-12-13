@@ -5,9 +5,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="dark light" />
-        <meta name="description" content="{{ page.description }}" />
         <title>{{ page.title }}</title>
-        {% seo %}
+        {% seo title=false %}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -35,9 +34,7 @@
                 }
             })();
         </script>
-        <link rel="alternate" hreflang="en" href="https://simonedelgrosso.github.io/en/" />
-        <link rel="alternate" hreflang="it" href="https://simonedelgrosso.github.io/it/" />
-        <link rel="alternate" hreflang="x-default" href="https://simonedelgrosso.github.io/" />
+        {% include language_alternates.html %}
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     </head>
@@ -51,14 +48,7 @@
         <a class="skip-link" href="#main">{{ site.data.navigation[page.lang].skip_to_content }}</a>
         {% include navigation_section.html %}
         <main id="main" tabindex="-1">
-            {% include hero_section.html %}
-            {% include about_section.html %}
-            {% include education_section.html %}
-            {% include certifications_section.html %}
-            {% include experience_section.html %}
-            {% include skills_section.html %}
-            {% include projects_section.html %}
-            {% include contact_section.html %}
+            {{ content }}
         </main>
         {% include footer_section.html %}
         <script src="/assets/js/script.js?v={{ site.time | date: '%s' }}"></script>

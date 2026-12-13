@@ -3388,3 +3388,29 @@ primitives, kept like the rest of the colour scale), so nothing changed.
 `--color-bg-1` lost its last consumer with `.hero::before` in this same pass and
 is kept on the same grounds — palette primitive, noted here so a future
 unused-token sweep knows it was a deliberate keep.
+
+## 15. Foundry project page
+
+- [x] Add an EN/IT case study and a Web card in the portfolio's Projects section.
+- [x] Provide a shareable `/projects/foundry/` entry, reciprocal language links,
+  localized metadata, and sitemap entries for both pages.
+- [x] Capture the project list and work items from a local build of Foundry's
+  interactive demo with its fictional data.
+- [ ] Add the demo button after the hosted demo URL has been verified.
+
+### Verification (2026-12-13)
+
+Jekyll 4.4.1 and 3.10.0 generated both localized pages and the shared entry.
+Both builds contained the screenshots, feed, sitemap, and piano app, and
+excluded the plan and development tools. Headless Chrome checked both
+languages and themes at 320, 375, 768, 1024, 1025, and 1440 px. It also checked
+the locale redirect and its no-JavaScript links, the language switch, keyboard
+skip navigation, theme persistence, the mobile drawer, and the home Web filter
+and Foundry card.
+The home width probe passed at five widths in both languages. The contrast
+audit reported zero failures on the English home in light mode and on both
+Foundry pages in light and dark modes.
+
+The Projects cards are centered with a 24 px gap in both the desktop row and the
+mobile column. Headless Chrome verified the spacing and project filters at
+seven widths from 320 to 1440 px, in both languages and themes.

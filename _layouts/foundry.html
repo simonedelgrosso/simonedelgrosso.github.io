@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign foundry = site.data.foundry[page.lang] %}
+{% assign projects_url = page.lang | prepend: '/' | append: '/#projects' | relative_url %}
+<article class="foundry">
+    <header class="foundry-intro">
+        <div class="container foundry-grid">
+            <div class="foundry-intro-copy">
+                <a class="foundry-back" href="{{ projects_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ foundry.back }}</a>
+                <h1>Foundry</h1>
+                <p class="foundry-tagline">{{ foundry.tagline }}</p>
+                <p>{{ foundry.summary }}</p>
+                <a class="btn btn--primary" href="#screenshots">{{ foundry.screenshot_link }}</a>
+            </div>
+            <figure class="foundry-figure">
+                <img src="{{ '/assets/imgs/foundry/projects.webp' | relative_url }}" alt="{{ foundry.overview_alt | escape }}" width="1280" height="560">
+                <figcaption>{{ foundry.overview_caption }}</figcaption>
+            </figure>
+        </div>
+    </header>
+    <section class="foundry-section section--alt" aria-labelledby="foundry-origin">
+        <div class="container foundry-prose">
+            <h2 id="foundry-origin">{{ foundry.origin_title }}</h2>
+            <p>{{ foundry.origin }}</p>
+        </div>
+    </section>
+    <section id="screenshots" class="foundry-section" aria-labelledby="foundry-workflow">
+        <div class="container foundry-grid">
+            <div class="foundry-prose">
+                <h2 id="foundry-workflow">{{ foundry.workflow_title }}</h2>
+                <p>{{ foundry.workflow }}</p>
+            </div>
+            <figure class="foundry-figure">
+                <img src="{{ '/assets/imgs/foundry/project-details.webp' | relative_url }}" alt="{{ foundry.details_alt | escape }}" width="1280" height="1180" loading="lazy">
+                <figcaption>{{ foundry.details_caption }}</figcaption>
+            </figure>
+        </div>
+    </section>
+    <section class="foundry-section section--alt" aria-labelledby="foundry-architecture">
+        <div class="container foundry-prose">
+            <h2 id="foundry-architecture">{{ foundry.architecture_title }}</h2>
+            <p>{{ foundry.architecture }}</p>
+            <p>{{ foundry.rule }}</p>
+        </div>
+    </section>
+</article>

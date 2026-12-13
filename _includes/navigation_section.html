@@ -1,5 +1,11 @@
 {% assign info = site.data.personal_info %}
 {% assign nav = site.data.navigation[page.lang] %}
+{% assign language_path = '/' %}
+{% assign section_prefix = '' %}
+{% if page.project %}
+    {% assign language_path = '/projects/' | append: page.project | append: '/' %}
+    {% assign section_prefix = page.lang | prepend: '/' | append: '/' | relative_url %}
+{% endif %}
 <!-- Navigation -->
 <nav class="navbar" id="navbar">
     <div class="nav-container">
@@ -7,14 +13,14 @@
             <span>{{ info.fullname }}</span>
         </div>
         <ul class="nav-menu" id="nav-menu">
-            <li><a href="#home" class="nav-link">{{ nav.home }}</a></li>
-            <li><a href="#about" class="nav-link">{{ nav.about }}</a></li>
-            <li><a href="#education" class="nav-link">{{ nav.education }}</a></li>
-            <li><a href="#certifications" class="nav-link">{{ nav.certifications }}</a></li>
-            <li><a href="#experience" class="nav-link">{{ nav.experience }}</a></li>
-            <li><a href="#skills" class="nav-link">{{ nav.skills }}</a></li>
-            <li><a href="#projects" class="nav-link">{{ nav.projects }}</a></li>
-            <li><a href="#contact" class="nav-link">{{ nav.contact }}</a></li>
+            <li><a href="{{ section_prefix }}#home" class="nav-link">{{ nav.home }}</a></li>
+            <li><a href="{{ section_prefix }}#about" class="nav-link">{{ nav.about }}</a></li>
+            <li><a href="{{ section_prefix }}#education" class="nav-link">{{ nav.education }}</a></li>
+            <li><a href="{{ section_prefix }}#certifications" class="nav-link">{{ nav.certifications }}</a></li>
+            <li><a href="{{ section_prefix }}#experience" class="nav-link">{{ nav.experience }}</a></li>
+            <li><a href="{{ section_prefix }}#skills" class="nav-link">{{ nav.skills }}</a></li>
+            <li><a href="{{ section_prefix }}#projects" class="nav-link">{{ nav.projects }}</a></li>
+            <li><a href="{{ section_prefix }}#contact" class="nav-link">{{ nav.contact }}</a></li>
         </ul>
         <div class="nav-controls">
             <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="{{ nav.theme_toggle }}" title="{{ nav.theme_toggle }}">
@@ -28,8 +34,8 @@
                     visible "EN"/"IT" as a whole word. axe compares word tokens and
                     drops parentheticals, so "English (EN)" fails; "EN, English" passes.
                 {%- endcomment -%}
-                <a href="/en/" class="lang-link {% if page.lang == 'en' %}active{% endif %}" data-lang="en" title="English" aria-label="EN, English">EN</a>
-                <a href="/it/" class="lang-link {% if page.lang == 'it' %}active{% endif %}" data-lang="it" title="Italiano" aria-label="IT, Italiano">IT</a>
+                <a href="{{ language_path | prepend: '/en' | relative_url }}" class="lang-link {% if page.lang == 'en' %}active{% endif %}" data-lang="en" title="English" aria-label="EN, English">EN</a>
+                <a href="{{ language_path | prepend: '/it' | relative_url }}" class="lang-link {% if page.lang == 'it' %}active{% endif %}" data-lang="it" title="Italiano" aria-label="IT, Italiano">IT</a>
             </div>
             <button type="button" class="hamburger" id="hamburger" aria-label="{{ nav.menu }}" aria-controls="nav-menu" aria-expanded="false">
                 <span class="bar"></span>

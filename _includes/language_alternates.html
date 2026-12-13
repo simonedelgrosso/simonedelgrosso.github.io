@@ -1,0 +1,7 @@
+{% assign language_path = '/' %}
+{% if page.project %}
+    {% assign language_path = '/projects/' | append: page.project | append: '/' %}
+{% endif %}
+<link rel="alternate" hreflang="en" href="{{ language_path | prepend: '/en' | absolute_url }}" />
+<link rel="alternate" hreflang="it" href="{{ language_path | prepend: '/it' | absolute_url }}" />
+<link rel="alternate" hreflang="x-default" href="{{ language_path | absolute_url }}" />

@@ -16,18 +16,23 @@
             <div class="project-card" data-category="{{ item.data_category }}">
                 <div class="project-image">
                     <div class="project-placeholder">
-                        <i class="{{ item.icon }}"></i>
+                        <i class="{{ item.icon }}" aria-hidden="true"></i>
                     </div>
+                    {% if item.link %}
                     <div class="project-overlay">
                         <a href="{{ item.link }}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub: {{ item.title }}">
                             <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
                     </div>
+                    {% endif %}
                 </div>
                 <div class="project-content">
                     <div class="project-category">{{ item.category }}</div>
                     <h3 class="project-title">{{ item.title }}</h3>
                     <p class="project-description">{{ item.description }}</p>
+                    {% if item.detail_page %}
+                    <a class="project-detail-link" href="{{ item.detail_page | relative_url }}">{{ item.detail_label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    {% endif %}
                     <div class="project-tech">
                         {% for tech in item.technologies %}
                         <span class="tech-tag">{{ tech.text }}</span>
