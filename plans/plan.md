@@ -3396,7 +3396,8 @@ unused-token sweep knows it was a deliberate keep.
   localized metadata, and sitemap entries for both pages.
 - [x] Capture the project list and work items from a local build of Foundry's
   interactive demo with its fictional data.
-- [ ] Add the demo button after the hosted demo URL has been verified.
+- [x] Add a localized button to the hosted interactive demo from both Foundry pages.
+  Jekyll 4.4.1 and 3.10.0 generated the expected links and retained the screenshots link.
 
 ### Verification (2026-12-13)
 
