@@ -3415,3 +3415,9 @@ Foundry pages in light and dark modes.
 The Projects cards are centered with a 24 px gap in both the desktop row and the
 mobile column. Headless Chrome verified the spacing and project filters at
 seven widths from 320 to 1440 px, in both languages and themes.
+
+### Screenshot refresh (2026-12-20)
+
+Refreshed the two WebP screenshots shared by the English and Italian pages
+from Foundry commit `e4aa158`. The project list shows the theme toggle and the
+project details show the type filter and the reset control.
