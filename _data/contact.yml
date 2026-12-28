@@ -14,11 +14,11 @@ items:
   - icon: "fab fa-telegram"
     title: "Telegram"
     link: "https://t.me/simonedelgrosso"
-    text: "@simonedelgrosso"
+    text: "t.me/simonedelgrosso"
   - icon: "fab fa-x-twitter"
     title: "X"
     link: "https://x.com/simdlg"
-    text: "@simdlg"
+    text: "x.com/simdlg"
 
 translations:
   it:
