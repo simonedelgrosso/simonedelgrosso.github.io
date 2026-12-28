@@ -2031,21 +2031,13 @@ section {
 }
 
 /* Contact Section */
-.contact-content {
-  display: grid;
-  /* minmax(0, …) lets the tracks shrink below their min-content width, which the
-     16px base font made wider than a 320px viewport. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-32);
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
 .contact-info {
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
   min-width: 0;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .contact-details {
