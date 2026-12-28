@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 80 80">
+
+  <style>
+    path {
+      stroke: #15171c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      path {
+        stroke: #ffffff;
+      }
+    }
+  </style>
+
+  <path
+    d="M43 18 H26 Q15 18 15 29 Q15 38 29 40
+       Q44 42 44 51 Q44 62 31 62 H15
+       M43 18 A22 22 0 0 1 43 62 H31"
+    fill="none"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
